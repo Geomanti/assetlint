@@ -1,0 +1,21 @@
+# Credentials and local state
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local verification metadata
+.finish/
+
+# Generated fixture outputs
+*.fixed.glb
+stress.glb

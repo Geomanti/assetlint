@@ -1,0 +1,30 @@
+# Standard for characters: the class where texel density is judged at close range
+# and where a mirrored normal map is a visible shading error.
+#
+# 2K at 1024 px/m is the common budget for a hero character: the face gets the
+# texels, the hands and straps get the rest, and the whole asset still fits on
+# one sheet. Distortion is allowed a little more than on a prop because cloth and
+# skin are routinely stretched at the elbows and knees.
+schema = 1
+id = "character"
+version = 1
+title = "Character — hero and NPC bodies"
+
+[texture]
+size = 2048
+mip_levels = 12
+min_padding_px = 8.0
+bleed_mip_limit = 3
+border_px = 4.0
+# A mirrored face reads as a mirrored face. Characters are the class where the
+# flag stays off, and where artists are expected to fix the shell instead.
+allow_mirrored_uv = false
+
+[texel_density]
+budget_px_per_m = 1024.0
+tolerance = 0.05
+max_island_distortion = 1.15
+
+[repair]
+enabled = true
+padding_px = 8.0

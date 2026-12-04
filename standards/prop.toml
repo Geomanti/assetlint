@@ -1,0 +1,30 @@
+# Standard for props: crates, tools, set dressing, anything a player walks past.
+#
+# The texture is 1K because a prop is seen at arm's length or further, and 512
+# px/m is what makes a 1 m crate spend roughly half the tile on its six faces.
+# 8 px of padding is the smallest gap that survives four mip levels (2^3) — the
+# distance at which a 1K texture stops being sampled in most engines.
+schema = 1
+id = "prop"
+version = 1
+title = "Prop — set dressing and hand props"
+
+[texture]
+size = 1024
+mip_levels = 11
+min_padding_px = 8.0
+bleed_mip_limit = 3
+border_px = 2.0
+# A deliberately mirrored shell on a symmetric prop is a legitimate authoring
+# decision, but it must be seen: the check reports it, and this flag decides
+# whether the report blocks. Props are the class where it most often blocks.
+allow_mirrored_uv = false
+
+[texel_density]
+budget_px_per_m = 512.0
+tolerance = 0.05
+max_island_distortion = 1.10
+
+[repair]
+enabled = true
+padding_px = 8.0
